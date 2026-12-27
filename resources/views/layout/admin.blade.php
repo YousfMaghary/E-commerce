@@ -66,6 +66,13 @@
 <body>
     {{-- أيقونات الثيم --}}
     <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+        <symbol id="file-earmark" viewBox="0 0 16 16">
+            <path
+                d="M14 4.5V14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2h5.5L14 4.5zm-3 0A1.5 1.5 0 0 1 9.5 3V1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V4.5h-2z">
+            </path>
+        </symbol>
+    </svg>
+    <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
         <symbol id="check2" viewBox="0 0 16 16">
             <path
                 d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z">
@@ -139,6 +146,26 @@
     </div>
 
     {{-- أيقونات الصفحة --}}
+    <svg xmlns="http://w3.org" class="d-none">
+        <!-- لوحة القيادة: مفرغة -->
+        <symbol id="house" viewBox="0 0 16 16">
+            <path
+                d="M8.354 1.146a.5.5 0 0 0-.708 0l-6 6A.5.5 0 0 0 1.5 7.5v7a.5.5 0 0 0 .5.5h4.5a.5.5 0 0 0 .5-.5v-4h2v4a.5.5 0 0 0 .5.5H14a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.146-.354L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293L8.354 1.146zM2.5 14V7.707l5.5-5.5 5.5 5.5V14H10v-4a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5v4H2.5z" />
+        </symbol>
+
+        <!-- الأصناف: ممتلئة (المفرغة file-earmark موجودة عندك) -->
+        <symbol id="file-earmark-fill" viewBox="0 0 16 16">
+            <path
+                d="M4 0h5.293A1 1 0 0 1 10 .293L13.707 4a1 1 0 0 1 .293.707V14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2zm5.5 1.5v2a1 1 0 0 0 1 1h2l-3-3z" />
+        </symbol>
+
+        <!-- المنتجات: ممتلئة (المفرغة cart موجودة عندك) -->
+        <symbol id="cart-fill" viewBox="0 0 16 16">
+            <path
+                d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2z" />
+        </symbol>
+    </svg>
+
     <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
         <symbol id="cart" viewBox="0 0 16 16">
             <path
@@ -214,20 +241,36 @@
                             data-bs-target="#sidebarMenu" aria-label="يغلق"></button>
                     </div>
                     <div class="offcanvas-body d-md-flex flex-column p-0 pt-lg-3 overflow-y-auto">
-                        <ul class="nav flex-column mb-auto">
+                        <ul class="nav flex-column">
+                            @php $isDashboard = request()->is('/') || request()->is('dashboard'); @endphp
                             <li class="nav-item">
-                                <a class="nav-link d-flex align-items-center gap-2 active" aria-current="page"
-                                    href="#">
+                                <a class="nav-link d-flex align-items-center gap-2 {{ $isDashboard ? 'active' : '' }}"
+                                    aria-current="page" href="{{ url('') }}">
                                     <svg class="bi" aria-hidden="true">
-                                        <use xlink:href="#house-fill"></use>
+                                        <use xlink:href="#{{ $isDashboard ? 'house-fill' : 'house' }}"></use>
                                     </svg>
                                     لوحة القيادة
                                 </a>
                             </li>
+
+                            @php $isCategories = request()->is('categories*'); @endphp
                             <li class="nav-item">
-                                <a class="nav-link d-flex align-items-center gap-2" href="#">
+                                <a class="nav-link d-flex align-items-center gap-2 {{ $isCategories ? 'active' : '' }}"
+                                    href="{{ url('categories') }}">
                                     <svg class="bi" aria-hidden="true">
-                                        <use xlink:href="#cart"></use>
+                                        <use xlink:href="#{{ $isCategories ? 'file-earmark-fill' : 'file-earmark' }}">
+                                        </use>
+                                    </svg>
+                                    الاصناف
+                                </a>
+                            </li>
+
+                            @php $isProducts = request()->is('products*'); @endphp
+                            <li class="nav-item">
+                                <a class="nav-link d-flex align-items-center gap-2 {{ $isProducts ? 'active' : '' }}"
+                                    href="{{ url('products') }}">
+                                    <svg class="bi" aria-hidden="true">
+                                        <use xlink:href="#{{ $isProducts ? 'cart-fill' : 'cart' }}"></use>
                                     </svg>
                                     المنتجات
                                 </a>
@@ -263,6 +306,16 @@
         integrity="sha384-eI7PSr3L1XLISH8JdDII5YN/njoSsxfbrkCTnJrzXt+ENP5MOVBxD+l6sEG4zoLp" crossorigin="anonymous">
     </script>
     <script src="{{ asset('dashboard/dashboard.js') }}"></script>
+    <style>
+        .sidebar .nav-link {
+            color: var(--bs-body-color);
+        }
+
+        .sidebar .nav-link.active {
+            color: #2470dc;
+        }
+    </style>
+
 </body>
 
 </html>

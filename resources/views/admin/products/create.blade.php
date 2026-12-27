@@ -1,7 +1,7 @@
 @extends('layout.admin')
 @section('content')
     <div class="py-3">
-        <form action="" method="post">
+        <form action="{{ url('products/store') }}" method="post">
             <div class="mb-3">
                 <label for="nameFormControlInput" class="form-label">اسم المنتج</label>
                 <input type="text" class="form-control" id="name" name="name">
@@ -19,11 +19,12 @@
                 <textarea class="form-control" id="description" name="description" rows="3"></textarea>
             </div>
             <div class="mb-3">
-                <label for="descriptionFormControlTextarea1" class="form-label">اختر الصنف</label>
-                <select class="from-control" name="category" id="category">
-                    <option value="1">ملابس</option>
-                    <option value="2">احذية</option>
-                    <option value="3">اكسسوارات</option>
+                <label for="categoryFormControlTextarea1" class="form-label">اختر الصنف</label>
+                <select class="form-select" name="category" id="category" required>
+                    <option value="" selected disabled>اختر...</option>
+                    @foreach ($categories as $category)
+                        <option value="{{ $category->id }}">{{ $category->name }}</option>
+                    @endforeach
                 </select>
             </div>
             <div class="mb-3">
