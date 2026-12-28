@@ -2,7 +2,7 @@
 
 @section('content')
 <div class="py-3">
-    <a href="{{ url('products/create') }}" class="btn btn-primary mb-3">أضف منتج جديد</a>
+    <a href="{{ route('products_create') }}" class="btn btn-primary mb-3">أضف منتج جديد</a>
 
     <table class="table">
         <thead>
@@ -20,7 +20,7 @@
                 <tr>
                     <th scope="row">{{ $loop->iteration }}</th>
                     <td>{{ $product->name }}</td>
-                    <td>{{ $product->category?->name ?? 'بدون صنف' }}</td>
+                    <td>{{ $product->category->name}}</td>
                     <td>{{ $product->price }}</td>
                     <td>{{ $product->quantity }}</td>
                     <td>
@@ -35,5 +35,6 @@
             @endforeach
         </tbody>
     </table>
+    {{ $products->links() }}
 </div>
 @endsection

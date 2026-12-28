@@ -1,16 +1,17 @@
 <?php
 
 namespace App\Http\Controllers;
+use App\Models\Admin\Product;
 
-use App\Models\Category;
-use App\Models\Product;
+use App\Models\Admin\Category;
+
 use Illuminate\Http\Request;
 
 class ProductController extends Controller
 {
     public function index()
     {
-        $products = Product::all();
+        $products = Product::paginate(3);
         return view('admin.products.index', compact('products'));
     }
 

@@ -11,19 +11,19 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('products', function (Blueprint $table) {
-            $table->id();
+
             Schema::create('products', function (Blueprint $table) {
                 $table->id();
-                $table->string('name');            
-                $table->integer('quantity');
-                $table->decimal('price', 8, 2);
-                $table->foreignId('category_id');
+                $table->string('name');
+                $table->biginteger('category_id')->unsigned()  ;
+                $table->foreign('category_id')->references('id')->on('categories');
+                $table->integer('quantity')->default(0);
+                $table->decimal('price')->default(0);
                 $table->text('description')->nullable();
                 $table->timestamps();
             });
-            $table->timestamps();
-        });
+            
+
     }
 
     /**
