@@ -10,9 +10,9 @@
     <title>قالب شرائح العرض · Bootstrap v5.3</title>
     <link rel="canonical" href="https://getbootstrap.com/docs/5.3/examples/carousel-rtl/" />
     <script src="../assets/js/color-modes.js"></script>
-    <link href="{{asset('assets/dist/css/bootstrap.rtl.min.css')}}" rel="stylesheet" />
+    <link href="{{ asset('assets/dist/css/bootstrap.rtl.min.css') }}" rel="stylesheet" />
     <meta name="theme-color" content="#712cf9" />
-    <link href="{{asset('assets/dist/css/carousel.rtl.css')}}" rel="stylesheet" />
+    <link href="{{ asset('assets/dist/css/carousel.rtl.css') }}" rel="stylesheet" />
     <style>
         .bd-placeholder-img {
             font-size: 1.125rem;
@@ -183,13 +183,9 @@
                         <li class="nav-item">
                             <a class="nav-link active" aria-current="page" href="#">الصفحة الرئيسية</a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#">حلقة الوصل</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link disabled" aria-disabled="true">رابط غير مفعل</a>
-                        </li>
+
                     </ul>
+
                     <form class="d-flex" role="search">
                         <input class="form-control me-2" type="search" placeholder="بحث" aria-label="بحث" />
                         <button class="btn btn-outline-success" type="submit">بحث</button>
@@ -202,15 +198,48 @@
         @yield('content')
 
     </main>
-    <!-- FOOTER -->
-    <footer class="container">
-        <p class="float-end"><a href="#">عد إلى الأعلى</a></p>
-        <p>
-            &copy; 2017–2026 Company, Inc. &middot;
-            <a href="#">سياسة الخصوصية</a> &middot; <a href="#">شروط الاستخدام</a>
-        </p>
+    <style>
+        body {
+            padding-bottom: 0 !important;
+        }
+    </style>
+
+    <footer class="bg-black text-white-50 pt-5 pb-3 mt-5 border-top border-primary border-3">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-5">
+                    <h4 class="text-white">متجرنا</h4>
+                    <p>منتجات مختارة بعناية، بجودة عالية وأسعار مناسبة.</p>
+                </div>
+                <div class="col-md-3">
+                    <h5 class="text-white">روابط سريعة</h5>
+                    <a class="d-block link-light text-decoration-none mb-2" href="{{ url('/') }}">الصفحة
+                        الرئيسية</a>
+                    <a class="d-block link-light text-decoration-none mb-2"
+                        href="{{ url('/') }}#products">المنتجات</a>
+                    @guest
+                        <li class="nav-item"><a class="nav-link" href="{{ route('login') }}">تسجيل الدخول</a></li>
+                    @endguest
+
+
+                    @can('admin')
+                        <a class="d-block link-light text-decoration-none mb-2" href="{{ url('products') }}">لوحة
+                            التحكم</a>
+                    @endcan
+
+                </div>
+
+                <div class="col-md-4">
+                    <h5 class="text-white">تواصل معنا</h5>
+                    <p class="mb-2">📧 info@example.com</p>
+                    <p>📞 0590000000</p>
+                </div>
+            </div>
+            <hr>
+            <p class="text-center mb-0">© {{ date('Y') }} جميع الحقوق محفوظة</p>
+        </div>
     </footer>
-    <script src="{{asset('assets/dist/js/bootstrap.bundle.min.js')}}" class="astro-vvvwv3sm"></script>
+    <script src="{{ asset('assets/dist/js/bootstrap.bundle.min.js') }}" class="astro-vvvwv3sm"></script>
 </body>
 
 </html>

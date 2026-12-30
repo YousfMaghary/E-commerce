@@ -275,6 +275,15 @@
                                     المنتجات
                                 </a>
                             </li>
+                            <li class="nav-item">
+                                <a class="nav-link d-flex align-items-center gap-2 "
+                                    href="{{ url('/') }}">
+                                    <svg class="bi" aria-hidden="true">
+                                        <use xlink:href="#{{ $isProducts ? 'cart-fill' : 'cart' }}"></use>
+                                    </svg>
+                                    عرض الموقع
+                                </a>
+                            </li>
                         </ul>
 
                         <ul class="nav flex-column mt-auto border-top pt-2 mb-3">

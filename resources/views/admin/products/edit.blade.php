@@ -1,7 +1,7 @@
 @extends('layout.admin')
 @section('content')
 <div class="py-3">
-    <form action="{{ url('products/update/' . $product->id) }}" method="POST">
+    <form action="{{ url('products/update/' . $product->id) }}" method="POST" enctype="multipart/form-data">
         @csrf
         @method('PATCH')
 
@@ -25,7 +25,7 @@
                 </option>
             @endforeach
         </select>
-
+        <input type="file" name="image" class="form-control mb-3" accept="image/*">
         <button type="submit" class="btn btn-info">احفظ</button>
     </form>
 </div>

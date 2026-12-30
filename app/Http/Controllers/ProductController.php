@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+
 use App\Models\Admin\Product;
 
 use App\Models\Admin\Category;
@@ -29,6 +30,10 @@ class ProductController extends Controller
         $product->price = $request->price;
         $product->category_id = $request->category;
         $product->description = $request->input('description');
+        if ($request->hasFile('image')) {
+            $request->validate(['image' => 'image|max:2048']);
+            $product->image = $request->file('image')->store('products', 'public');
+        }
         $product->save();
 
         return redirect()->back();
@@ -38,8 +43,8 @@ class ProductController extends Controller
     {
         $product = Product::find($id);
         $categories = Category::all();
-        $category_name = Category::where('id',$product->category_id)->first();
-        return view('admin.products.edit', compact('product', 'categories' ,'category_name'));
+        $category_name = Category::where('id', $product->category_id)->first();
+        return view('admin.products.edit', compact('product', 'categories', 'category_name'));
     }
 
     public function update(Request $request, $id)
@@ -49,7 +54,11 @@ class ProductController extends Controller
         $product->quantity = $request->quantity;
         $product->price = $request->price;
         $product->category_id = $request->category;
-        $product->description = $request->desciption;
+        $product->description = $request->description;
+        if ($request->hasFile('image')) {
+            $request->validate(['image' => 'image|max:2048']);
+            $product->image = $request->file('image')->store('products', 'public');
+        }
         $product->save();
 
         return redirect('products');
