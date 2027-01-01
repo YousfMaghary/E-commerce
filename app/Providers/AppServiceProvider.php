@@ -23,7 +23,7 @@ class AppServiceProvider extends ServiceProvider
         Paginator::useBootstrapFive();
         Paginator::useBootstrapFour();
         \Illuminate\Support\Facades\Gate::define('admin', function ($user) {
-            return $user->email === 'admin@test.com';
+            return (bool) ($user->is_admin ?? false) || $user->email === 'admin@test.com';
         });
     }
 }
